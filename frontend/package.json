@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "desktop": "vite build && cd dist && C:\\nwjs\\nw.exe ."
   },
   "dependencies": {
     "react": "^19.3.1",
