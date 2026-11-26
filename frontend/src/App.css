@@ -1,27 +1,61 @@
-/* Базові налаштування сторінки */
+/* Breakpoints:
+   mobile:  0px і більше (базові стилі)
+   tablet:  600px і більше (@media (min-width: 600px))
+   desktop: 1024px і більше (@media (min-width: 1024px))
+*/
+
 body {
   margin: 0;
   font-family: sans-serif;
   background-color: #f8f9fa;
 }
 
-/* Крок 3: Стилізація контейнера застосунку */
-.app {
-  max-width: 640px;
+.app-container {
+  padding: 12px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
 }
 
-.app h1 {
-  text-align: center;
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 0;
+}
+
+.app-header h1 {
+  margin: 0;
   color: #333333;
-  margin-bottom: 24px;
+  font-size: clamp(1.25rem, 4vw, 2rem);
 }
 
-/* Крок 4: Стилізація списку та карток завдань */
+@media (min-width: 600px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
 .task-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  list-style: none;
   padding: 0;
   margin: 0;
+}
+
+@media (min-width: 600px) {
+  .task-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .task-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .task-card {
@@ -29,38 +63,24 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  margin-bottom: 12px;
   border-radius: 8px;
   background-color: #ffffff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  list-style: none;
 }
 
-/* Крок 5: Умовна стилізація за пріоритетом */
 .priority-high {
-  border-left: 5px solid #e63946; /* Червона смужка для високого пріоритету */
+  border-left: 5px solid #e63946;
 }
 
 .priority-medium {
-  border-left: 5px solid #f4a261; /* Помаранчева смужка для середнього пріоритету */
+  border-left: 5px solid #f4a261;
 }
 
 .priority-low {
-  border-left: 5px solid #2a9d8f; /* Зелена/бірюзова смужка для низького пріоритету */
+  border-left: 5px solid #2a9d8f;
 }
 
-/* Умовна стилізація для виконаного завдання */
 .task-card.completed .task-title {
   text-decoration: line-through;
   opacity: 0.6;
-}
-
-/* Крок 6: Адаптивність для мобільних пристроїв (до 480px) */
-@media (max-width: 480px) {
-  .task-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 10px 12px;
-  }
 }
